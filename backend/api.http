@@ -1,0 +1,12 @@
+### 1. Créer un nouveau ticket
+POST http://localhost:3000/tickets
+Content-Type: application/json
+
+{
+  "titre": "Mon premier bug",
+  "description": "Le bouton de connexion ne s'affiche pas sur la page d'accueil",
+  "priorite": "Haute"
+}
+
+### 2. Récupérer la liste de tous les tickets
+GET http://localhost:3000/tickets
