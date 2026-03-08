@@ -1,0 +1,54 @@
+<div class="container">
+  <h1>Mon Bug Tracker</h1>
+
+  <div class="form-container">
+    <h2>Signaler un nouveau bug</h2>
+    <form (ngSubmit)="ajouterTicket()">
+      <input type="text" placeholder="Titre du bug..." [(ngModel)]="nouveauTitre" name="titre" required>
+      <textarea placeholder="Description détaillée..." [(ngModel)]="nouvelleDescription" name="description"></textarea>
+
+      <div class="form-actions">
+        <select [(ngModel)]="nouvellePriorite" name="priorite">
+          <option value="Basse">Priorité Basse</option>
+          <option value="Moyenne">Priorité Moyenne</option>
+          <option value="Haute">Priorité Haute</option>
+        </select>
+        <button type="submit">Créer le ticket</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="ticket-list">
+    <h2>Liste des tickets en cours</h2>
+
+    <div class="ticket-grid">
+      @for (ticket of tickets; track ticket.id) {
+        <div class="ticket-card">
+          <div class="ticket-header">
+            <h3>{{ ticket.titre }}</h3>
+            <button class="btn-supprimer" (click)="supprimerTicket(ticket.id)">Supprimer</button>
+          </div>
+          <p>{{ ticket.description }}</p>
+          <div class="tags">
+            <span class="badge" [ngClass]="{
+              'statut-ouvert': ticket.statut === 'Ouvert',
+              'statut-encours': ticket.statut === 'En cours',
+              'statut-ferme': ticket.statut === 'Fermé' || ticket.statut === 'Résolu'
+            }">
+              {{ ticket.statut }}
+            </span>
+
+            <span class="badge" [ngClass]="{
+              'priorite-haute': ticket.priorite === 'Haute',
+              'priorite-moyenne': ticket.priorite === 'Moyenne',
+              'priorite-basse': ticket.priorite === 'Basse'
+            }">
+              {{ ticket.priorite }}
+            </span>
+          </div>
+        </div>
+      } @empty {
+        <p class="empty-msg">Aucun ticket dans la base de données. Tout va bien !</p>
+      }
+    </div> </div>
+</div>
